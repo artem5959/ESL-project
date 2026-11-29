@@ -15,6 +15,11 @@ void clear_command_buff(char*com_buff)
     for (uint16_t i = 0; i < COMMAND_BUFF_SIZE ; i++)
         com_buff[i] = '\0';
 }
+void clear_return_buff(char*return_buff)
+{
+    for (uint16_t i = 0; i < RETURN_BUFFER_SIZE ; i++)
+        return_buff[i] = '\0';
+}
 
 void send_commands(char*com_buff)
 {
@@ -58,5 +63,20 @@ void send_commands(char*com_buff)
         return;
 
     }
+    if (strcmp(com_buff, "help") == 0)
+
+    {
+
+        snprintf(return_buffer, sizeof(return_buffer),
+         "Commands:\r\nRGB <red> <green> <blue> - set RGB values\r\nHSV <hue> <saturation> <value> - set HSV values\r\n");
+
+        return;
+
+    }
+
+    snprintf(return_buffer, sizeof(return_buffer),
+         "Unknown command\r\n");
+    return;
+    
 
 }

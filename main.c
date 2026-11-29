@@ -44,7 +44,9 @@ int main(void)
     pwm_start_main();
     pwm_start_indication();
     setup_default_hsv(&hsv, &actual, duty_cycle_led1);
+    #if ESTC_USB_CLI_ENABLED
     cdc_init();
+    #endif
 
 
     /* Toggle LEDs. */

@@ -1,5 +1,6 @@
 #include "cdc.h"
 #include "command.h"
+#include "nrf_delay.h"
 
 char m_rx_buffer[READ_SIZE];
 
@@ -69,8 +70,12 @@ void usb_ev_handler(app_usbd_class_inst_t const * p_inst,
                 ret = app_usbd_cdc_acm_write(&usb_cdc_acm,
                                         return_buffer,
                                         RETURN_BUFFER_SIZE);
+                
+                
 
                 clear_command_buff(command_buff);
+                nrf_delay_ms(30);
+                clear_return_buff(return_buffer);
                 command_index = 0;
             }
             else
@@ -96,10 +101,12 @@ void usb_ev_handler(app_usbd_class_inst_t const * p_inst,
 }
 
 void cdc_init(void)
-{
+{   
+#if ESTC_USB_CLI_ENABLED
     app_usbd_class_inst_t const * class_cdc_acm = app_usbd_cdc_acm_class_inst_get(&usb_cdc_acm);
     ret_code_t ret = app_usbd_class_append(class_cdc_acm);
     APP_ERROR_CHECK(ret);
+#endif   
 }
 
 
