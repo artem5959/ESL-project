@@ -54,7 +54,9 @@ void hue_modification_mode_on(void)
             nrfx_pwm_sequence_update(&pwm1_led_indication, 0, &seq_hue_modification); 
 
             while(mode == HUE_MODIFICATION) {
+                app_usbd_event_queue_process();
                 NRF_LOG_PROCESS();
+                LOG_BACKEND_USB_PROCESS();
                 if (button_status == PRESSED) {
                     hue_modification_one_up(&hsv, &actual, duty_cycle_led1);
                      nrf_delay_ms(10);
@@ -65,7 +67,9 @@ void hue_modification_mode_on(void)
                 }
                 else {
                     NRF_LOG_INFO("WFI START ");
+                    app_usbd_event_queue_process();
                     NRF_LOG_PROCESS();
+                    LOG_BACKEND_USB_PROCESS();
                     nrf_delay_ms(30);
                     __WFI();
                 }
@@ -85,7 +89,9 @@ void sat_modification_mode_on(void)
             nrfx_pwm_sequence_update(&pwm1_led_indication, 0, &seq_sat_modification); 
 
             while (mode == SAT_MODIFICATION) {
+                app_usbd_event_queue_process();
                 NRF_LOG_PROCESS();
+                LOG_BACKEND_USB_PROCESS();
                 if(button_status == PRESSED) {
                     saturation_modification_one_up(&hsv, &actual, duty_cycle_led1);
                      nrf_delay_ms(10);
@@ -94,7 +100,9 @@ void sat_modification_mode_on(void)
                 }
                 else {
                     NRF_LOG_INFO("WFI START ");
+                    app_usbd_event_queue_process();
                     NRF_LOG_PROCESS();
+                    LOG_BACKEND_USB_PROCESS();
                     nrf_delay_ms(30);
                     __WFI();
                 }
@@ -113,7 +121,9 @@ void brightness_modification_mode_on(void)
             nrfx_pwm_sequence_update(&pwm1_led_indication, 0, &seq_bright_modification);
 
             while (mode == BRIGHT_MODIFICATION) {
+                    app_usbd_event_queue_process();
                     NRF_LOG_PROCESS();
+                    LOG_BACKEND_USB_PROCESS();
                 if(button_status == PRESSED) {
                     brightness_modification_one_up(&hsv, &actual, duty_cycle_led1);
                     nrf_delay_ms(10);
@@ -121,8 +131,10 @@ void brightness_modification_mode_on(void)
                     
                 }
                  else {
+                    app_usbd_event_queue_process();
                     NRF_LOG_INFO("WFI START ");
                     NRF_LOG_PROCESS();
+                    LOG_BACKEND_USB_PROCESS();
                     nrf_delay_ms(30);
                     __WFI();
                 }

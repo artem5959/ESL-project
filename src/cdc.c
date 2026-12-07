@@ -46,7 +46,7 @@ void usb_ev_handler(app_usbd_class_inst_t const * p_inst,
     }
     case APP_USBD_CDC_ACM_USER_EVT_TX_DONE:
     {
-        NRF_LOG_INFO("tx done");
+        //NRF_LOG_INFO("tx done");
         
         break;
     }
@@ -57,8 +57,8 @@ void usb_ev_handler(app_usbd_class_inst_t const * p_inst,
         do
         {
             /*Get amount of data transfered*/
-            size_t size = app_usbd_cdc_acm_rx_size(&usb_cdc_acm);
-            NRF_LOG_INFO("rx size: %d", size);
+            app_usbd_cdc_acm_rx_size(&usb_cdc_acm);
+            //NRF_LOG_INFO("rx size: %d", size);
 
             if (m_rx_buffer[0] == '\r' || m_rx_buffer[0] == '\n')
             {
