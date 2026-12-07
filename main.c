@@ -66,8 +66,8 @@ int main(void)
                 
                 
                 
-                NRF_LOG_PROCESS();
                 LOG_BACKEND_USB_PROCESS();
+                NRF_LOG_PROCESS();
                 
                 __WFI();
        
