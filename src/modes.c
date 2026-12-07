@@ -64,7 +64,7 @@ void hue_modification_mode_on(void)
                     
                 }
                 else {
-                    NRF_LOG_INFO("WFI START ");
+                    LOG_BACKEND_USB_PROCESS();
                     NRF_LOG_PROCESS();
                     nrf_delay_ms(30);
                     __WFI();
@@ -93,7 +93,7 @@ void sat_modification_mode_on(void)
                     
                 }
                 else {
-                    NRF_LOG_INFO("WFI START ");
+                    LOG_BACKEND_USB_PROCESS();
                     NRF_LOG_PROCESS();
                     nrf_delay_ms(30);
                     __WFI();
@@ -121,7 +121,7 @@ void brightness_modification_mode_on(void)
                     
                 }
                  else {
-                    NRF_LOG_INFO("WFI START ");
+                    LOG_BACKEND_USB_PROCESS();
                     NRF_LOG_PROCESS();
                     nrf_delay_ms(30);
                     __WFI();
