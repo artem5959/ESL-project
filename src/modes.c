@@ -54,6 +54,7 @@ void hue_modification_mode_on(void)
             nrfx_pwm_sequence_update(&pwm1_led_indication, 0, &seq_hue_modification); 
 
             while(mode == HUE_MODIFICATION) {
+                LOG_BACKEND_USB_PROCESS();
                 NRF_LOG_PROCESS();
                 if (button_status == PRESSED) {
                     hue_modification_one_up(&hsv, &actual, duty_cycle_led1);
@@ -85,6 +86,7 @@ void sat_modification_mode_on(void)
             nrfx_pwm_sequence_update(&pwm1_led_indication, 0, &seq_sat_modification); 
 
             while (mode == SAT_MODIFICATION) {
+                LOG_BACKEND_USB_PROCESS();
                 NRF_LOG_PROCESS();
                 if(button_status == PRESSED) {
                     saturation_modification_one_up(&hsv, &actual, duty_cycle_led1);
@@ -113,7 +115,8 @@ void brightness_modification_mode_on(void)
             nrfx_pwm_sequence_update(&pwm1_led_indication, 0, &seq_bright_modification);
 
             while (mode == BRIGHT_MODIFICATION) {
-                    NRF_LOG_PROCESS();
+                LOG_BACKEND_USB_PROCESS();
+                NRF_LOG_PROCESS();
                 if(button_status == PRESSED) {
                     brightness_modification_one_up(&hsv, &actual, duty_cycle_led1);
                     nrf_delay_ms(10);
@@ -134,7 +137,8 @@ void brightness_modification_mode_on(void)
 
 void no_input_mode_on(void)
 {
-
+        LOG_BACKEND_USB_PROCESS();
+        NRF_LOG_PROCESS();
         NRF_LOG_INFO("LAST CHANGES - HUE: %d SAT: %d BRIGHT: %d", 
                                 hsv.hue_value,
                                 hsv.saturation_value,
@@ -144,6 +148,8 @@ void no_input_mode_on(void)
         if(hsv_to_flash_write(&hsv)){
             NRF_LOG_INFO("HSV WRITE TO FLASH COMPLETED");
         };
+        LOG_BACKEND_USB_PROCESS();
+        NRF_LOG_PROCESS();
         return;
     }
 }
