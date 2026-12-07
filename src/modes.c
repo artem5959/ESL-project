@@ -150,6 +150,8 @@ void no_input_mode_on(void)
         if(hsv_to_flash_write(&hsv)){
             NRF_LOG_INFO("HSV WRITE TO FLASH COMPLETED");
         };
+        LOG_BACKEND_USB_PROCESS();
+        NRF_LOG_PROCESS();
         return;
     }
 }
